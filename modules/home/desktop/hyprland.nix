@@ -1,5 +1,7 @@
 {
   pkgs,
+  config,
+  lib,
   osConfig,
   ...
 }: let
@@ -14,7 +16,6 @@ in {
     grim
     slurp
     swappy
-    gnome-frog
 
     # screenrec utils
     wf-recorder
@@ -32,6 +33,12 @@ in {
   systemd.user.targets.hyprland-session.Unit.Wants = [
     "xdg-desktop-autostart.target"
   ];
+
+  # nwg-displays owns monitors.conf; Hyprland refuses to `source` a missing file.
+  home.activation.hyprMonitors = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    run mkdir -p "${config.xdg.configHome}/hypr"
+    [ -e "${config.xdg.configHome}/hypr/monitors.conf" ] || run touch "${config.xdg.configHome}/hypr/monitors.conf"
+  '';
 
   wayland.windowManager.hyprland = {
     enable = true;
@@ -73,9 +80,10 @@ in {
           "wl-paste --watch cliphist store &"
           "hyprctl setcursor Bibata-Modern-Ice 24 &"
           "kiwi &"
-
-          "${terminal} --gtk-single-instance=true --quit-after-last-window-closed=false --initial-window=false"
         ]
+        # preloaded in the background so new ghostty windows open instantly
+        ++ lib.optional (terminal == "ghostty")
+        "ghostty --gtk-single-instance=true --quit-after-last-window-closed=false --initial-window=false"
         ++ osConfig.beast.profile.startup;
 
       input = {
@@ -271,12 +279,12 @@ in {
           "match:class .*, match:float 1, center 1"
 
           "match:class ^(peazip)$, float 1"
+          "match:class ^(vibebender)$, float 1"
           "match:class ^(nemo)$, float 1"
           "match:class ^(vlc)$, float 1"
           "match:class ^(org.gnome.NautilusPreviewer)$, float 1"
           "match:class ^(vlc)$, float on, size 1280 720, center on"
           "match:class ^(nwg-displays)$, fullscreen on"
-          "match:class ^(org.gnome.Evince)$, float 1"
           "match:class ^(org.ksnip.ksnip)$, float 1"
           "match:class ^(com.github.tenderowl.frog)$, float 1"
           "match:class ^(org.gnome.Nautilus)$, float 1"
@@ -304,9 +312,7 @@ in {
           "match:class (Aseprite), opacity 1.0 override 1.0 override"
           "match:class (Unity), opacity 1.0 override 1.0 override"
           "match:class (zen), opacity 1.0 override 1.0 override"
-          "match:class (evince), opacity 1.0 override 1.0 override"
           "match:class ^(${browser})$, workspace 1"
-          "match:class ^(evince)$, workspace 3"
           "match:class ^(Gimp-2.10)$, workspace 4"
           "match:class ^(Aseprite)$, workspace 4"
           "match:class ^(Audacious)$, workspace 5"

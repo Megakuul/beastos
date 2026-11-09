@@ -7,6 +7,7 @@ local servers = {
   "html",
   "cssls",
   "ts_ls",
+  "eslint",
   "svelte",
   "tailwindcss",
   "templ",

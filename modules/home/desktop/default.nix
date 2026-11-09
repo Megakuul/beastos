@@ -7,5 +7,6 @@
     ./xdg-mimes.nix
     ./config.nix
     ./peck.nix
+    ./explorer.nix
   ];
 }

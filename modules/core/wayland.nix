@@ -1,4 +1,17 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
+  # pin Hyprland (see the nixpkgs-hyprland input in flake.nix)
+  nixpkgs.overlays = [
+    (final: prev: let
+      pinned = inputs.nixpkgs-hyprland.legacyPackages.${prev.stdenv.hostPlatform.system};
+    in {
+      inherit (pinned) hyprland xdg-desktop-portal-hyprland;
+    })
+  ];
+
   programs.hyprland = {
     enable = true;
     package = pkgs.hyprland;

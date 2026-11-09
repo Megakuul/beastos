@@ -1,39 +1,8 @@
+# Dev tooling (kubectl, cloud CLIs, databases, IaC, ...) lives in each
+# project's dev flake.
 {pkgs, ...}: {
   home.packages = with pkgs; [
-    # api debugging
-    hoppscotch
-
-    # container tooling
     docker
     docker-compose
-    kubectl
-    k9s
-    kubernetes-helm
-    linkerd
-    talosctl
-    act
-
-    # database tooling
-    postgresql
-    antares
-    dbeaver-bin
-
-    # gRPC tooling
-    buf
-    protobuf # legacy -> use buf
-    protoc-gen-go # legacy -> use buf
-    protoc-gen-go-grpc # legacy -> use buf
-
-    # IaC tooling
-    pulumi
-    pulumiPackages.pulumi-go
-    opentofu
-    awscli2
-    ssm-session-manager-plugin
-    google-cloud-sdk
-    aws-nuke
-
-    # language
-    harper
   ];
 }

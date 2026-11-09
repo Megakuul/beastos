@@ -4,8 +4,18 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # Hyprland 0.57 reshuffled its plugin API and kiwi's plugin isn't ported yet.
+    # Last nixpkgs with Hyprland 0.56.2 — drop once kiwi-shell builds against 0.57.
+    nixpkgs-hyprland.url = "github:NixOS/nixpkgs/c59305bab2065cfecc4944690d9eedbb56f3a9fa";
+
     home-manager = {
       url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # brave was dropped from nixpkgs (no committer among its maintainers)
+    brave = {
+      url = "git+https://codeberg.org/buckley310/brave-browser-nix?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
