@@ -7,7 +7,12 @@
     package = pkgs.helix;
 
     languages = {
+      language-server.alles.command = "alles";
       language = [
+        {
+          name = "nix";
+          language-servers = ["alles"];
+        }
         {
           name = "go";
           auto-format = true;

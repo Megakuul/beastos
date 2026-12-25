@@ -1,12 +1,15 @@
 {...}: {
   imports = [
     ./theming.nix
-    ./hyprland.nix
-    ./hyprlock.nix
-    ./selimbar.nix
     ./xdg-mimes.nix
     ./config.nix
-    ./peck.nix
     ./explorer.nix
+
+    # the niri desktop; colors and fonts for all of it are in palette.nix
+    ./niri.nix
+    ./waybar.nix
+    ./launcher.nix
+    ./lock.nix
+    ./session.nix
   ];
 }

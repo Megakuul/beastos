@@ -7,7 +7,11 @@
 }: {
   programs.chromium = {
     enable = true;
-    package = inputs.brave.packages.${pkgs.stdenv.hostPlatform.system}.brave;
+    # Chromium blocklists WebGPU on Linux, so sites get no GPU adapter without
+    # this. Don't use enableVulkan instead: it breaks VA-API video decode.
+    package = inputs.brave.packages.${pkgs.stdenv.hostPlatform.system}.brave.override {
+      commandLineArgs = "--ignore-gpu-blocklist";
+    };
     extensions = [
       {id = "nngceckbapebfimnlniiiahkandclblb";} # Bitwarden
       {id = "pkehgijcmpdhfbdbbnkijodmdjhbjlgp";} # Privacy Badger

@@ -21,6 +21,8 @@
     tailwindcss-language-server # tailwindcss
     templ # templ (lsp + formatter)
     gopls # gopls
+    golangci-lint-langserver # golangci_lint_ls
+    golangci-lint # run by golangci-lint-langserver
     clang-tools # clangd + clang-format
     ocamlPackages.ocaml-lsp # ocamllsp
     yaml-language-server # yamlls

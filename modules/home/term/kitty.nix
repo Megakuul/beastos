@@ -1,17 +1,21 @@
 {
   config,
+  osConfig,
   pkgs,
   ...
 }: let
+  p = import ../desktop/palette.nix;
   kitty = config.programs.kitty.package;
-  hyprctl = "${config.wayland.windowManager.hyprland.finalPackage}/bin/hyprctl";
+  niri = "${osConfig.programs.niri.package}/bin/niri";
+  jq = "${pkgs.jq}/bin/jq";
   # Opens files in nvim as a new tab of the most recent kitty (and focuses it),
   # or in a new kitty when none is running. Used for text files in Nautilus.
   nvimTab = pkgs.writeShellScriptBin "nvim-tab" ''
     cwd=$(dirname -- "''${1:-$HOME/.}")
     for sock in $(ls -t "$XDG_RUNTIME_DIR"/kitty-* 2>/dev/null); do
       if ${kitty}/bin/kitten @ --to "unix:$sock" launch --type=tab --cwd="$cwd" ${pkgs.neovim}/bin/nvim "$@" >/dev/null 2>&1; then
-        ${hyprctl} dispatch focuswindow "pid:''${sock##*-}" >/dev/null 2>&1
+        window=$(${niri} msg --json windows 2>/dev/null | ${jq} -r --argjson pid "''${sock##*-}" 'first(.[] | select(.pid == $pid) | .id)' 2>/dev/null)
+        [ -n "$window" ] && ${niri} msg action focus-window --id "$window" >/dev/null 2>&1
         exit 0
       fi
     done
@@ -32,7 +36,8 @@ in {
   programs.kitty = {
     enable = true;
 
-    themeFile = "gruvbox-dark-hard";
+    # Dracula, like the rest of the desktop (desktop/palette.nix).
+    themeFile = "Dracula";
 
     font = {
       name = "Maple Mono";
@@ -63,10 +68,10 @@ in {
       inactive_tab_font_style = "normal";
       tab_bar_style = "powerline";
       tab_powerline_style = "angled";
-      active_tab_foreground = "#FBF1C7";
-      active_tab_background = "#7C6F64";
-      inactive_tab_foreground = "#FBF1C7";
-      inactive_tab_background = "#3C3836";
+      active_tab_foreground = p.bgDarker;
+      active_tab_background = p.accent;
+      inactive_tab_foreground = p.fg;
+      inactive_tab_background = p.surface;
     };
 
     keybindings = {

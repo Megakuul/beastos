@@ -1,67 +1,51 @@
 {
   "nodes": {
-    "ags": {
+    "alles": {
       "inputs": {
-        "astal": "astal",
         "nixpkgs": [
-          "selimbar",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1775689345,
-        "narHash": "sha256-tM3s7CX+tgxlYW0Sk3nzVThg2MHn08foIuMxABupxIs=",
-        "owner": "aylur",
-        "repo": "ags",
-        "rev": "bbee2f18939f1ec7ff720e717cf305e73635628f",
+        "lastModified": 1795780962,
+        "narHash": "sha256-CwWACawjjYjuuH6FioK/yfkuwMUIg1PPIjnHu4onzfE=",
+        "path": "/home/linus/Documents/repos/alles",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/linus/Documents/repos/alles",
+        "type": "path"
+      }
+    },
+    "appimage-type2-runtime": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792442122,
+        "narHash": "sha256-OSwpZKe+r67kXGaSlYsIYRljmjnsxd7fHul62GwMUrA=",
+        "owner": "appimage",
+        "repo": "type2-runtime",
+        "rev": "fedfad51acc2860b2916a1eef32ba4a500ff31ef",
         "type": "github"
       },
       "original": {
-        "owner": "aylur",
-        "repo": "ags",
+        "owner": "appimage",
+        "repo": "type2-runtime",
         "type": "github"
       }
     },
-    "astal": {
-      "inputs": {
-        "nixpkgs": [
-          "selimbar",
-          "ags",
-          "nixpkgs"
-        ]
-      },
+    "appimagecrafters-appimage-runtime": {
+      "flake": false,
       "locked": {
-        "lastModified": 1773914523,
-        "narHash": "sha256-GOL+bR30FPImAzy4NNsTMY1gpoINMsLTXR0WJBRSq30=",
-        "owner": "aylur",
-        "repo": "astal",
-        "rev": "41b50290c6a1cdce7b482897c22fe49286912b9a",
+        "lastModified": 1652289700,
+        "narHash": "sha256-uxQBDy/JA7uEboTOUmGaZ2FAKY/0dQ9c0A0N8+J+a7I=",
+        "owner": "appimagecrafters",
+        "repo": "appimage-runtime",
+        "rev": "6500a1ef68e039caba2ebab1c7ed74c2ea9e67a5",
         "type": "github"
       },
       "original": {
-        "owner": "aylur",
-        "repo": "astal",
-        "type": "github"
-      }
-    },
-    "astal-latest": {
-      "inputs": {
-        "nixpkgs": [
-          "selimbar",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1783119102,
-        "narHash": "sha256-bXd034/ARs18ZQ7hWUAw9NwyfBmcKQws8DQHzwYp6jM=",
-        "owner": "aylur",
-        "repo": "astal",
-        "rev": "04454c22094401cc8e682cfe1f8ecc3194cac5f9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "aylur",
-        "repo": "astal",
+        "owner": "appimagecrafters",
+        "repo": "appimage-runtime",
         "type": "github"
       }
     },
@@ -86,6 +70,40 @@
         "url": "https://codeberg.org/buckley310/brave-browser-nix"
       }
     },
+    "flake-compat": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "nixos",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "flake-utils": {
+      "inputs": {
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -106,27 +124,6 @@
         "type": "github"
       }
     },
-    "kiwi-settings": {
-      "inputs": {
-        "nixpkgs": [
-          "selimbar",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793646818,
-        "narHash": "sha256-4bQzt4JadlgEtpelit0usT/5DlFo5wyZdj/vWiCe4jQ=",
-        "owner": "selimbucher",
-        "repo": "kiwi-settings",
-        "rev": "92d0e1a8629477c5b0642bb4fa88a2777b425b18",
-        "type": "github"
-      },
-      "original": {
-        "owner": "selimbucher",
-        "repo": "kiwi-settings",
-        "type": "github"
-      }
-    },
     "native-instruments": {
       "inputs": {
         "nixpkgs": [
@@ -144,6 +141,28 @@
       "original": {
         "owner": "selimbucher",
         "repo": "native-instruments",
+        "type": "github"
+      }
+    },
+    "nix-appimage": {
+      "inputs": {
+        "appimage-type2-runtime": "appimage-type2-runtime",
+        "appimagecrafters-appimage-runtime": "appimagecrafters-appimage-runtime",
+        "flake-compat": "flake-compat",
+        "flake-utils": "flake-utils",
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1794834261,
+        "narHash": "sha256-CeR1l9Dn3Q/U3A430zWtH3HB2Uhx9/v9hdlUj3Q1ZEU=",
+        "owner": "ralismark",
+        "repo": "nix-appimage",
+        "rev": "28b2101de3f7d0a30e3fff0ed4b6862adba42939",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ralismark",
+        "repo": "nix-appimage",
         "type": "github"
       }
     },
@@ -183,56 +202,75 @@
         "type": "github"
       }
     },
-    "nixpkgs-hyprland": {
+    "nixpkgs_2": {
       "locked": {
-        "lastModified": 1790822859,
-        "narHash": "sha256-69xHQhAeMAD2wDXO7T2pcOZIF9Sga2W+JkmY2a11Ops=",
+        "lastModified": 1794537146,
+        "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1791260994,
+        "narHash": "sha256-Miqqk/ammqnTUxaoCyvtwoPeLbI1ksFyLxi/CazZpWY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c59305bab2065cfecc4944690d9eedbb56f3a9fa",
+        "rev": "151fa4e8ddfdd8dd25d945ad94ed54a13de9f6e4",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
+        "ref": "nixos-unstable",
         "repo": "nixpkgs",
-        "rev": "c59305bab2065cfecc4944690d9eedbb56f3a9fa",
         "type": "github"
       }
     },
     "root": {
       "inputs": {
+        "alles": "alles",
         "brave": "brave",
         "home-manager": "home-manager",
         "native-instruments": "native-instruments",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-hyprland": "nixpkgs-hyprland",
-        "selimbar": "selimbar",
+        "shotgun": "shotgun",
         "slimmer-icons": "slimmer-icons",
+        "vibebender": "vibebender",
+        "voiper": "voiper",
         "whitesur-src": "whitesur-src"
       }
     },
-    "selimbar": {
+    "shotgun": {
       "inputs": {
-        "ags": "ags",
-        "astal-latest": "astal-latest",
-        "kiwi-settings": "kiwi-settings",
+        "ni-wine": [
+          "native-instruments"
+        ],
+        "nix-appimage": "nix-appimage",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1794050662,
-        "narHash": "sha256-l76sT7yTiyb3xTos3HurVV6503esTKuEZhGNm5Gh3ew=",
-        "owner": "selimbucher",
-        "repo": "kiwi-shell",
-        "rev": "0d0eab2a517fa636016e00902f9c0dd06e4d0898",
-        "type": "github"
+        "lastModified": 1797128963,
+        "narHash": "sha256-mMhISCVJC+wH9+HvKv4L00lRoJgFQKVw826C3vJyISY=",
+        "ref": "refs/heads/main",
+        "rev": "e91cbf098b2cc3f9de0d58693c2ff1cb42ec795e",
+        "revCount": 239,
+        "type": "git",
+        "url": "file:///home/linus/Documents/repos/shotgun"
       },
       "original": {
-        "owner": "selimbucher",
-        "repo": "kiwi-shell",
-        "type": "github"
+        "type": "git",
+        "url": "file:///home/linus/Documents/repos/shotgun"
       }
     },
     "slimmer-icons": {
@@ -248,6 +286,63 @@
       "original": {
         "owner": "selimbucher",
         "repo": "WhiteSur-steam-icons",
+        "type": "github"
+      }
+    },
+    "systems": {
+      "locked": {
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "vibebender": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "dir": "custom/vibebender",
+        "lastModified": 1796287875,
+        "narHash": "sha256-rALCRNDc8NZ0LtcGL7qTpHjHaY2dSiVONAYZFyUipuc=",
+        "owner": "megakuul",
+        "repo": "nixomaticon",
+        "rev": "1029349e3ad4f724194c02f3d267802bce58eabf",
+        "type": "github"
+      },
+      "original": {
+        "dir": "custom/vibebender",
+        "owner": "megakuul",
+        "repo": "nixomaticon",
+        "type": "github"
+      }
+    },
+    "voiper": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "dir": "custom/voiper",
+        "lastModified": 1794560720,
+        "narHash": "sha256-F+B1jhD8s3PY4IHAOekD8QMHTmKVlhlKfr3BVfgC5Jc=",
+        "owner": "megakuul",
+        "repo": "nixomaticon",
+        "rev": "aa89fe84863b5e7c2bc26a57a6ee42bc048d9ff1",
+        "type": "github"
+      },
+      "original": {
+        "dir": "custom/voiper",
+        "owner": "megakuul",
+        "repo": "nixomaticon",
         "type": "github"
       }
     },

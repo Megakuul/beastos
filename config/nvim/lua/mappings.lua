@@ -19,3 +19,6 @@ end, { desc = "telescope live grep all files" })
 
 -- Local, dependency-free conflict inbox; preserves any existing leader mapping.
 require("git_conflict_browser").setup()
+
+-- <leader>fr: project-wide search & replace (see lua/project_replace/init.lua, ? in the panel for keys)
+require("project_replace").setup()

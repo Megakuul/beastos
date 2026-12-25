@@ -1,21 +1,9 @@
-{
-  config,
-  pkgs,
-  ...
-}: {
+# Keyboard layout and pointer devices. There is no X server and no display
+# manager: the session is started by greetd (niri.nix).
+{...}: {
   services = {
-    xserver = {
-      enable = true;
-      xkb.layout = "ch";
-      excludePackages = [pkgs.xterm];
-    };
-
-    displayManager.autoLogin = {
-      enable = true;
-      user = "${config.beast.profile.username}";
-    };
-    libinput = {
-      enable = true;
-    };
+    # Also the layout niri uses (modules/home/desktop/niri.nix).
+    xserver.xkb.layout = "ch";
+    libinput.enable = true;
   };
 }

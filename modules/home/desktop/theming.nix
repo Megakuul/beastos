@@ -31,11 +31,33 @@
 in {
   fonts.fontconfig = {
     enable = true;
+    # The emoji font sits right behind the primary font, ahead of the implicit
+    # fallbacks (DejaVu Sans, FreeSerif, Unifont, ...) which carry monochrome
+    # outline glyphs for many emoji codepoints and would win otherwise.
     defaultFonts = {
-      sansSerif = ["Quicksand"];
-      monospace = ["DejaVu Sans Mono"];
+      sansSerif = ["Quicksand" "Noto Color Emoji"];
+      serif = ["DejaVu Serif" "Noto Color Emoji"];
+      monospace = ["DejaVu Sans Mono" "Noto Color Emoji"];
+      emoji = ["Noto Color Emoji"];
     };
   };
+  # Same for fonts that apps request by name instead of via a generic family
+  # (GTK/Qt use Quicksand, the terminals Maple Mono).
+  xdg.configFile."fontconfig/conf.d/53-emoji-fallback.conf".text = ''
+    <?xml version="1.0" encoding="utf-8"?>
+    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+    <fontconfig>
+      <description>Fall back to color emoji right after named UI fonts</description>
+      <alias binding="same">
+        <family>Quicksand</family>
+        <accept><family>Noto Color Emoji</family></accept>
+      </alias>
+      <alias binding="same">
+        <family>Maple Mono</family>
+        <accept><family>Noto Color Emoji</family></accept>
+      </alias>
+    </fontconfig>
+  '';
   home.packages = with pkgs; [
     dejavu_fonts
     nerd-fonts.jetbrains-mono
@@ -43,7 +65,8 @@ in {
     nerd-fonts.caskaydia-cove
     nerd-fonts.symbols-only
     quicksand
-    twemoji-color-font
+    # no twemoji-color-font: it is SVG-in-OpenType, which GTK/Qt/kitty cannot
+    # render, so they fall back to its black-and-white outline glyphs
     noto-fonts-color-emoji
     fantasque-sans-mono
     maple-mono.truetype-autohint
@@ -105,7 +128,7 @@ in {
 
   # Qt5 and Qt6 apps: qt5ct/qt6ct as platform theme, Kvantum as style.
   # Dracula-Solid is Dracula without Kvantum's translucency and blur, which
-  # only work under KWin; on Hyprland they leave menus and popups see-through.
+  # only work under KWin; elsewhere they leave menus and popups see-through.
   qt = {
     enable = true;
     platformTheme.name = "qtct";
@@ -134,10 +157,8 @@ in {
     __GL_VRR_ALLOWED = 0;
     _JAVA_AWT_WM_NONEREPARENTING = 1;
     DISABLE_QT5_COMPAT = 0;
-    GDK_BACKEND = "wayland";
     ANKI_WAYLAND = 1;
     DIRENV_LOG_FORMAT = "";
-    WLR_DRM_NO_ATOMIC = 1;
     QT_AUTO_SCREEN_SCALE_FACTOR = 1;
     QT_WAYLAND_DISABLE_WINDOWDECORATION = 1;
     QT_QPA_PLATFORM = "wayland;xcb";
@@ -145,15 +166,9 @@ in {
     QT_STYLE_OVERRIDE = lib.mkForce "kvantum";
     GTK_THEME = "Dracula";
     MOZ_ENABLE_WAYLAND = 1;
-    WLR_BACKEND = "vulkan";
-    WLR_RENDERER = "vulkan";
-    WLR_NO_HARDWARE_CURSORS = 1;
-    XDG_CURRENT_DESKTOP = "Hyprland";
     XDG_SESSION_TYPE = "wayland";
-    XDG_SESSION_DESKTOP = "Hyprland";
     SDL_VIDEODRIVER = "wayland";
     CLUTTER_BACKEND = "wayland";
-    GRIMBLAST_HIDE_CURSOR = 0;
     EDITOR = "nvim";
   };
 }

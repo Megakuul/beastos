@@ -11,6 +11,8 @@
     deckcraft # PowerPoint
 
     putty
+    nwg-look # GTK theme and font settings
+    swappy # annotate screenshots
     # multimedia
     gimp3-with-plugins
     obs-studio
@@ -47,7 +49,7 @@
 
     # utility
     gnome-disk-utility
-    mission-center # GUI resources monitor
+    resources # system monitor; memory and CPU summed per application
 
     # analysis
     ghidra

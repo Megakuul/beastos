@@ -14,14 +14,15 @@ return {
   },
 
   {
-    "megakuul/slopxd",
-    ft = "nix",
-    config = function()
-      require("slopxd").setup {
-        completion = false, -- nvim-cmp handles the completion UI
-        keymaps = false, -- <C-Space> is already cmp.mapping.complete()
-        completeopt = false,
-      }
+    "hrsh7th/nvim-cmp",
+    config = function(_, opts)
+      local cmp = require "cmp"
+      cmp.setup(opts)
+      -- nix: only what the language server (alles) offers, no buffer words
+      -- or snippets mixed in
+      cmp.setup.filetype("nix", {
+        sources = { { name = "nvim_lsp" } },
+      })
     end,
   },
 
@@ -58,11 +59,6 @@ return {
   {
     "ghillb/cybu.nvim",
     dependencies = { "nvim-lua/plenary.nvim", "nvim-tree/nvim-web-devicons" },
-  },
-
-  {
-    "nvim-pack/nvim-spectre",
-    dependencies = { "nvim-lua/plenary.nvim" },
   },
 
   {

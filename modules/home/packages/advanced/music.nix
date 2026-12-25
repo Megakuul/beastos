@@ -10,5 +10,7 @@
     pkgs.yabridge
     pkgs.samba
     inputs.native-instruments.packages.${pkgs.stdenv.system}.default
+    # video editor and DAW; its plugin windows float (desktop/niri.nix)
+    inputs.shotgun.packages.${pkgs.stdenv.system}.default
   ];
 }

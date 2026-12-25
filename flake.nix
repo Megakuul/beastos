@@ -4,10 +4,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # Hyprland 0.57 reshuffled its plugin API and kiwi's plugin isn't ported yet.
-    # Last nixpkgs with Hyprland 0.56.2 — drop once kiwi-shell builds against 0.57.
-    nixpkgs-hyprland.url = "github:NixOS/nixpkgs/c59305bab2065cfecc4944690d9eedbb56f3a9fa";
-
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -24,10 +20,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    selimbar = {
-      url = "github:selimbucher/kiwi-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     whitesur-src = {
       url = "github:vinceliuice/WhiteSur-icon-theme";
       flake = false;
@@ -40,6 +32,31 @@
     native-instruments = {
       url = "github:selimbucher/native-instruments";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # In-house informaticon apps, developed in nixomaticon's ./custom.
+    # voiper keeps its own nixpkgs lock (Go toolchain, vendor and pnpm hashes).
+    voiper.url = "github:megakuul/nixomaticon?dir=custom/voiper";
+    vibebender = {
+      url = "github:megakuul/nixomaticon?dir=custom/vibebender";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # The alles Nix language server, from the local checkout. Refresh with
+    # `nix flake update alles` after changing it.
+    alles = {
+      url = "path:/home/linus/Documents/repos/alles";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Shotgun (avantiris), the video editor and DAW, from the local checkout.
+    # git+file takes only the files git tracks (no build output); refresh with
+    # `nix flake update shotgun` after changing it. Its Wine for Windows
+    # plugins is the one of native-instruments above, so it is built once.
+    shotgun = {
+      url = "git+file:///home/linus/Documents/repos/shotgun";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.ni-wine.follows = "native-instruments";
     };
   };
 
@@ -89,15 +106,10 @@
               default = "~/.config/git";
             };
           };
-          windowrules = lib.mkOption {
-            type = lib.types.listOf lib.types.str;
-            default = [];
-            description = "List of hyprland window rules";
-          };
           startup = lib.mkOption {
             type = lib.types.listOf lib.types.str;
             default = [];
-            description = "List of startup commands";
+            description = "Shell command lines started with the desktop session";
           };
           apps = {
             browser = lib.mkOption {

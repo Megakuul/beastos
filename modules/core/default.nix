@@ -1,6 +1,7 @@
 {...}: {
   imports = [
     ./bootloader.nix
+    ./niri.nix
     ./hardware.nix
     ./xserver.nix
     ./network.nix

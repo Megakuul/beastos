@@ -1,4 +1,6 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  p = import ../desktop/palette.nix;
+in {
   home.packages = with pkgs; [ghostty];
 
   xdg.configFile."ghostty/config".text = ''
@@ -12,7 +14,7 @@
     selection-invert-fg-bg = true
 
     # Theme
-    theme = "gruvbox"
+    theme = "beast"
     background-opacity = 0.66
 
     cursor-style = bar
@@ -65,31 +67,32 @@
     keybind = alt+7=goto_tab:7
     keybind = alt+8=goto_tab:8
   '';
-  xdg.configFile."ghostty/themes/gruvbox".text = ''
-    background = #1d2021
-    foreground = #fbf1c7
+  # The desktop's palette (desktop/palette.nix): Dracula.
+  xdg.configFile."ghostty/themes/beast".text = ''
+    background = ${p.bg}
+    foreground = ${p.fg}
 
-    palette = 0=#32302f
-    palette = 1=#cc241d
-    palette = 2=#98971a
-    palette = 3=#d79921
-    palette = 4=#458588
-    palette = 5=#b16286
-    palette = 6=#689d6a
-    palette = 7=#ebdbb2
+    palette = 0=${p.bgDark}
+    palette = 1=${p.red}
+    palette = 2=${p.green}
+    palette = 3=${p.yellow}
+    palette = 4=${p.purple}
+    palette = 5=${p.pink}
+    palette = 6=${p.cyan}
+    palette = 7=${p.fg}
 
-    palette = 8=#928374
-    palette = 9=#fb4934
-    palette = 10=#b8bb26
-    palette = 11=#fabd2f
-    palette = 12=#83a598
-    palette = 13=#d3869b
-    palette = 14=#8ec07c
-    palette = 15=#fbf1c7
+    palette = 8=${p.muted}
+    palette = 9=#ff6e6e
+    palette = 10=#69ff94
+    palette = 11=#ffffa5
+    palette = 12=#d6acff
+    palette = 13=#ff92df
+    palette = 14=#a4ffff
+    palette = 15=#ffffff
 
-    cursor-color = #D5C4A1
+    cursor-color = ${p.fg}
 
-    selection-foreground = #282828
-    selection-background = #98971A
+    selection-foreground = ${p.fg}
+    selection-background = ${p.surface}
   '';
 }
