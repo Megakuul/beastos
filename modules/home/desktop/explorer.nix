@@ -5,6 +5,7 @@ in {
   xdg.userDirs = {
     enable = true;
     createDirectories = true;
+    setSessionVariables = true;
   };
 
   # Newest thing on top, everywhere: Nautilus and every GTK file dialog (Qt

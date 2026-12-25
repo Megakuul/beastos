@@ -19,6 +19,8 @@
       home.username = "${config.beast.profile.username}";
       home.homeDirectory = "/home/${config.beast.profile.username}";
       home.stateVersion = "24.05";
+      # Both track their development branch; the numbers differ around releases.
+      home.enableNixpkgsReleaseCheck = false;
       programs.home-manager.enable = true;
     };
   };

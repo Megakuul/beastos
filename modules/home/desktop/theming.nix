@@ -71,7 +71,7 @@ in {
     fantasque-sans-mono
     maple-mono.truetype-autohint
     nerd-fonts.iosevka
-    iosevka
+    iosevka-bin # prebuilt: the source build breaks with new npm (EUNKNOWNCONFIG --targets)
   ];
 
   dconf.settings = {

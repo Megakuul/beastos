@@ -36,21 +36,21 @@
     enable = true;
     enableDefaultConfig = false;
     includes = ["config.d/*"];
-    matchBlocks = {
+    settings = {
       "*" = {
 
       };
       "github.com" = {
-        hostname = "github.com";
-        identityFile = "${osConfig.beast.profile.git.configPath}/github";
-        identitiesOnly = true;
-        addKeysToAgent = "yes";
+        HostName = "github.com";
+        IdentityFile = "${osConfig.beast.profile.git.configPath}/github";
+        IdentitiesOnly = true;
+        AddKeysToAgent = "yes";
       };
       "codeberg.org" = {
-        hostname = "codeberg.org";
-        identityFile = "${osConfig.beast.profile.git.configPath}/codeberg";
-        identitiesOnly = true;
-        addKeysToAgent = "yes";
+        HostName = "codeberg.org";
+        IdentityFile = "${osConfig.beast.profile.git.configPath}/codeberg";
+        IdentitiesOnly = true;
+        AddKeysToAgent = "yes";
       };
     };
   };

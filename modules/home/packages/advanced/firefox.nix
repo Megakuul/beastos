@@ -2,6 +2,7 @@
   programs = {
     firefox = {
       enable = true;
+      configPath = ".mozilla/firefox"; # keep the existing profile where it is
       languagePacks = ["de" "en-US"];
 
       /*
