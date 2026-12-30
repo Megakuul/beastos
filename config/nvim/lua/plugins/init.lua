@@ -30,6 +30,27 @@ return {
     "nvim-treesitter/nvim-treesitter",
     lazy = false,
     build = ":TSUpdate",
+    config = function(_, opts)
+      local ts = require "nvim-treesitter"
+      ts.setup(opts)
+      -- templates and server configs; does nothing once they are installed
+      ts.install {
+        "html",
+        "yaml",
+        "gotmpl",
+        "helm",
+        "jinja",
+        "jinja_inline",
+        "htmldjango",
+        "twig",
+        "liquid",
+        "glimmer",
+        "embedded_template",
+        "templ",
+        "caddy",
+        "nginx",
+      }
+    end,
   },
 
   {

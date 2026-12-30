@@ -142,7 +142,8 @@
     cursor {
         xcursor-theme "${config.home.pointerCursor.name}"
         xcursor-size ${toString config.home.pointerCursor.size}
-        hide-when-typing
+        // No hide-when-typing: while a key press hides the cursor, niri drops
+        // the mouse lock of a game if anything changes below the cursor.
     }
 
     overview {

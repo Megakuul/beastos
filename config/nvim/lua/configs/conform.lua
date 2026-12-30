@@ -18,6 +18,11 @@ local options = {
     python = { "ruff_fix", "ruff_organize_imports", "ruff_format" },
     bash = { "shfmt" },
     proto = { "buf" },
+    caddy = { "caddy" },
+  },
+
+  formatters = {
+    caddy = { command = "caddy", args = { "fmt", "-" } },
   },
 
   format_on_save = {
